@@ -3,168 +3,99 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ULTRON MARK III</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULTRON AI</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:radial-gradient(circle,#351010,#080808 65%);
- color:#ff4545;font-family:Arial,sans-serif;
- text-align:center;min-height:100vh;padding:20px;
+ margin:0;background:radial-gradient(circle,#300707,#050505 75%);
+ color:#ff5555;font-family:Arial;text-align:center;padding:18px
 }
-h1{letter-spacing:7px;text-shadow:0 0 20px red}
-.status{color:#ffaaaa;letter-spacing:3px;font-size:12px}
+h1{letter-spacing:8px;text-shadow:0 0 20px red}
 .face{
- width:230px;height:270px;margin:25px auto;
- position:relative;
- background:linear-gradient(145deg,#aaa,#292929 40%,#777 70%,#171717);
- clip-path:polygon(20% 0,80% 0,100% 30%,85% 88%,50% 100%,15% 88%,0 30%);
- filter:drop-shadow(0 0 20px red);
- animation:float 3s infinite ease-in-out;
+ width:180px;height:210px;margin:25px auto;
+ background:linear-gradient(130deg,#aaa,#222,#777);
+ clip-path:polygon(20% 0,80% 0,100% 30%,85% 90%,50% 100%,15% 90%,0 30%);
+ position:relative;animation:float 3s infinite ease-in-out
 }
-@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
 .eye{
- position:absolute;top:90px;width:65px;height:13px;
- background:#ff1717;box-shadow:0 0 12px red,0 0 30px red;
+ position:absolute;top:75px;width:50px;height:12px;
+ background:red;box-shadow:0 0 20px red
 }
-.left{left:28px;transform:skewY(12deg)}
-.right{right:28px;transform:skewY(-12deg)}
-.nose{
- position:absolute;top:110px;left:105px;
- width:20px;height:70px;background:#333;
- clip-path:polygon(50% 0,100% 100%,0 100%);
-}
+.left{left:20px}.right{right:20px}
 .mouth{
- position:absolute;bottom:43px;left:60px;width:110px;height:16px;
- border-top:5px solid #ff2525;
- border-bottom:5px solid #444;
+ position:absolute;bottom:35px;left:45px;
+ width:90px;height:12px;border-top:5px solid red
 }
 .panel{
- max-width:480px;margin:20px auto;padding:20px;
- border:1px solid #9d2424;border-radius:15px;
- background:#180909cc;box-shadow:0 0 20px #740d0d;
+ max-width:480px;margin:15px auto;padding:17px;
+ border:1px solid #a22;border-radius:14px;
+ background:#160707
 }
 button{
- background:#260707;color:#ff7777;border:1px solid red;
- padding:13px 17px;margin:5px;border-radius:8px;
- font-weight:bold;cursor:pointer;
+ padding:13px;margin:5px;background:#300707;
+ border:1px solid red;color:white;border-radius:8px
 }
-button:active{background:#a00000}
-#output{min-height:45px;color:white;margin:15px}
 input{
- width:90%;padding:14px;background:#080808;
- color:white;border:1px solid red;border-radius:8px;
+ width:95%;padding:14px;background:#080808;
+ color:white;border:1px solid red;border-radius:8px
 }
-.grid{display:grid;grid-template-columns:1fr 1fr}
-.small{font-size:11px;color:#a77}
+#answer{color:white;min-height:35px}
 </style>
 </head>
 <body>
 <h1>ULTRON</h1>
-<div class="status" id="status">SYSTEM ONLINE • MARK III</div>
-
+<p>MARK IV • SYSTEM ONLINE</p>
 <div class="face">
  <div class="eye left"></div>
  <div class="eye right"></div>
- <div class="nose"></div>
  <div class="mouth"></div>
 </div>
 
 <div class="panel">
- <h2>PERSONAL AI SYSTEM</h2>
- <div id="output">ULTRON is ready. Awaiting command.</div>
- <button onclick="listen()">🎙 SPEAK</button>
- <button onclick="stopListening()">■ STOP</button>
- <input id="command" placeholder="Type your command...">
- <button onclick="execute()">EXECUTE</button>
+ <h3>AI CONVERSATION</h3>
+ <div id="answer">Hello. I am ULTRON. Ask me anything.</div>
+ <input id="question" placeholder="Type your question...">
+ <button onclick="ask()">ASK ULTRON</button>
+ <button onclick="voice()">🎙 SPEAK</button>
+ <button onclick="window.open('https://gemini.google.com/','_blank')">OPEN AI</button>
 </div>
 
 <div class="panel">
- <h3>HOLOGRAPHIC CONTROL</h3>
- <div class="grid">
-  <button onclick="openApp('https://www.google.com')">GOOGLE</button>
-  <button onclick="openApp('https://www.youtube.com')">YOUTUBE</button>
-  <button onclick="openApp('https://open.spotify.com')">SPOTIFY</button>
-  <button onclick="openApp('https://www.google.com/chrome/')">CHROME</button>
- </div>
+ <h3>QUICK CONTROL</h3>
+ <button onclick="openSite('https://youtube.com')">YOUTUBE</button>
+ <button onclick="openSite('https://google.com')">GOOGLE</button>
+ <button onclick="openSite('https://open.spotify.com')">SPOTIFY</button>
 </div>
-
-<div class="panel">
- <h3>SYSTEM CONTROLS</h3>
- <button onclick="showTime()">TIME</button>
- <button onclick="setLang('hi-IN')">HINDI</button>
- <button onclick="setLang('en-IN')">ENGLISH</button>
- <button onclick="speak('All systems are operational.')">SYSTEM CHECK</button>
-</div>
-<div class="small">ULTRON MARK III • PERSONAL ASSISTANT</div>
 
 <script>
-let lang='en-IN';
-let recognition=null;
-
-function say(text){
- document.getElementById('output').innerText=text;
-}
-function speak(text){
- say(text);
+function reply(t){
+ document.getElementById('answer').innerText=t;
  if('speechSynthesis' in window){
+  let s=new SpeechSynthesisUtterance(t);
+  s.lang='en-IN';
   speechSynthesis.cancel();
-  let msg=new SpeechSynthesisUtterance(text);
-  msg.lang=lang;
-  speechSynthesis.speak(msg);
+  speechSynthesis.speak(s);
  }
 }
-function setLang(l){
- lang=l;
- speak(l==='hi-IN'?'Hindi mode activated.':'English mode activated.');
+function ask(){
+ let q=document.getElementById('question').value.trim();
+ if(!q)return;
+ reply('AI brain is not connected yet. Tap OPEN AI to chat with Gemini.');
 }
-function openApp(url){window.open(url,'_blank')}
-function showTime(){
- let t=new Date().toLocaleTimeString();
- speak('The time is '+t);
-}
-function execute(){
- let c=document.getElementById('command').value.toLowerCase().trim();
- runCommand(c);
-}
-function runCommand(c){
- if(!c)return;
- if(c.includes('hello')||c.includes('namaste')||c.includes('hi')){
-  speak(lang==='hi-IN'?'Namaste. Main ULTRON hoon.':'Hello. I am ULTRON.');
- }
- else if(c.includes('time')||c.includes('samay'))showTime();
- else if(c.includes('youtube')){speak('Opening YouTube');openApp('https://youtube.com')}
- else if(c.includes('spotify')){speak('Opening Spotify');openApp('https://open.spotify.com')}
- else if(c.includes('google')){speak('Opening Google');openApp('https://google.com')}
- else if(c.includes('chrome')){speak('Opening browser');openApp('https://google.com')}
- else if(c.includes('your name')||c.includes('who are you')){
-  speak('I am ULTRON Mark Three, your personal assistant.');
- }
- else if(c.includes('hindi'))setLang('hi-IN');
- else if(c.includes('english'))setLang('en-IN');
- else if(c.includes('status'))speak('All systems online.');
- else speak(lang==='hi-IN'?'Command samajh nahi aaya.':'Command not recognised. External AI brain is not connected yet.');
-}
-function listen(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){speak('Speech recognition is not supported. Try Chrome.');return}
- recognition=new SR();
- recognition.lang=lang;
- recognition.onstart=()=>document.getElementById('status').innerText='LISTENING...';
- recognition.onend=()=>document.getElementById('status').innerText='SYSTEM ONLINE • MARK III';
- recognition.onerror=()=>say('Microphone permission or recognition error.');
- recognition.onresult=e=>{
-  let text=e.results[0][0].transcript;
-  document.getElementById('command').value=text;
-  runCommand(text.toLowerCase());
+function voice(){
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){reply('Voice recognition unavailable.');return}
+ let r=new SR();
+ r.lang='en-IN';
+ r.onresult=e=>{
+  document.getElementById('question').value=e.results[0][0].transcript;
+  ask();
  };
- recognition.start();
+ r.start();
 }
-function stopListening(){
- if(recognition)recognition.stop();
- if('speechSynthesis' in window)speechSynthesis.cancel();
- say('ULTRON stopped.');
-}
+function openSite(url){window.open(url,'_blank')}
 </script>
 </body>
 </html>
